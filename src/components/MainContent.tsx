@@ -3154,6 +3154,10 @@ const BankDetailsSection = ({ txnCurrency, locked, onLock, onUnlock, isReEditing
              } catch { return {}; }
            })();
            const allPicked = productLines.length > 0 && productLines.every((_, i) => pickedMap[i]);
+           // Select all only once at least one line is ticked: the suite rule
+           // (James, 2026-11-30). Invisible rather than gone, so the header
+           // doesn't shift.
+           const anyPicked = productLines.some((_, i) => pickedMap[i]);
            return (
              <div className="space-y-5">
                <h2 className="text-base font-semibold text-foreground">{t("sidebar.pickingList")}</h2>
@@ -3172,6 +3176,9 @@ const BankDetailsSection = ({ txnCurrency, locked, onLock, onUnlock, isReEditing
                                 <span>{t("pick.picked")}</span>
                                 <Checkbox
                                   aria-label={t("pick.selectAll")}
+                                  aria-hidden={anyPicked ? undefined : true}
+                                  tabIndex={anyPicked ? undefined : -1}
+                                  className={anyPicked ? undefined : "invisible"}
                                   checked={allPicked}
                                   onCheckedChange={(checked) => {
                                     const updated: Record<number, boolean> = {};
