@@ -1,3 +1,5 @@
+// Practice mode (SDK 0.274.0+): must run before anything reads storage.
+import '@unisim/sdk/practice-boot';
 import { createRoot } from "react-dom/client";
 import { UniversalProvider, installBoxStyles, installButtonStyles, installTabStyles } from "@unisim/sdk";
 import App from "./App.tsx";
